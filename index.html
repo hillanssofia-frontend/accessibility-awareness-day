@@ -3,16 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple Frontend Project</title>
+    <title>Accessibility Awareness Day: Before vs After</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d4ed8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30' fill='white'%3EA%3C/text%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="page-header">
+      <h1>Accessibility Awareness Day</h1>
+      <p>A quick before vs. after accessibility fix demo.</p>
+    </header>
+
     <main>
-      <h1>Simple Frontend Project</h1>
-      <p>Your project is ready and connected to GitHub remote.</p>
-      <button id="helloBtn" type="button">Click me</button>
-      <p id="output" aria-live="polite"></p>
+      <section id="main-content" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Before vs After</h2>
+        <p class="legend" aria-label="comparison legend">
+          <strong>1</strong> = inaccessible version (before),
+          <strong>2</strong> = improved accessible version (after).
+        </p>
+
+        <div class="comparison-grid">
+          <article class="card before" aria-labelledby="before-title">
+            <h3 id="before-title">
+              <span class="section-icon" aria-hidden="true">⚠️</span>
+              1. Before (common issues)
+            </h3>
+            <form class="demo-form before-form" action="#" method="post">
+              <input type="text" placeholder="Your name" />
+              <button type="button" class="low-contrast-btn">Send</button>
+            </form>
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 280'%3E%3Crect width='640' height='280' fill='%23e5e7eb'/%3E%3Ctext x='320' y='150' text-anchor='middle' font-size='36' fill='%239ca3af' font-family='Arial,sans-serif'%3EBefore Image Placeholder%3C/text%3E%3C/svg%3E"
+              alt=""
+              aria-hidden="true"
+              class="demo-image"
+            />
+            <p class="low-contrast-text">Hard to read text and weak focus cues.</p>
+          </article>
+
+          <article class="card after" aria-labelledby="after-title">
+            <h3 id="after-title">
+              <span class="section-icon" aria-hidden="true">✅</span>
+              2. After (accessible improvements)
+            </h3>
+            <form class="demo-form" id="accessible-form" action="#" method="post">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+              <button id="saveBtn" type="submit">Send</button>
+            </form>
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 280'%3E%3Crect width='640' height='280' fill='%23dbeafe'/%3E%3Crect x='24' y='24' width='592' height='232' rx='14' fill='white' stroke='%231d4ed8' stroke-width='4'/%3E%3Ccircle cx='80' cy='92' r='22' fill='%231d4ed8'/%3E%3Crect x='122' y='72' width='430' height='18' rx='9' fill='%23111827'/%3E%3Crect x='122' y='102' width='250' height='14' rx='7' fill='%234b5563'/%3E%3Crect x='80' y='150' width='220' height='44' rx='10' fill='%231d4ed8'/%3E%3Crect x='318' y='150' width='234' height='44' rx='10' fill='%23f59e0b'/%3E%3Ctext x='320' y='242' text-anchor='middle' font-size='24' fill='%23111827' font-family='Arial,sans-serif'%3EKeyboard-friendly Interface%3C/text%3E%3C/svg%3E"
+              alt="Keyboard user navigating a web interface"
+              class="demo-image"
+            />
+            <p class="high-contrast-text">Clear contrast, labels, focus states, and semantic structure.</p>
+            <p id="output" class="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
     </main>
+
     <script src="script.js"></script>
   </body>
 </html>

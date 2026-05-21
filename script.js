@@ -1,6 +1,7 @@
-const button = document.getElementById('helloBtn');
+const form = document.getElementById('accessible-form');
 const output = document.getElementById('output');
 
-button?.addEventListener('click', () => {
-  output.textContent = 'Hello! Your project is running.';
+form?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  output.textContent = 'Form sent successfully with accessible labels and focus support.';
 });
